@@ -1,51 +1,42 @@
 import './style.css';
-import { EASY, colorForKey, newGame, randomSeed, reduce, type Rules } from '../engine/index.ts';
-import { clearAt, emptyDraft, isComplete, place, removeLast } from './draft.ts';
-import { view, type Actions, type App } from './view.ts';
+import { colorForKey, isOver, randomSeed } from '../engine/index.ts';
+import * as App from './app.ts';
+import { view, type Actions } from './view.ts';
 
 const root = document.querySelector<HTMLElement>('#app')!;
 
-function start(rules: Rules): App {
-  return { game: newGame({ mode: 'pvc', rules, seed: randomSeed(Math.random) }), draft: emptyDraft(rules) };
-}
-
-let app = start(EASY);
+let app = App.initialApp();
 
 /** Rebuilds the screen from `app`, keeping keyboard focus on the same control. */
 function render(): void {
   const focused = document.activeElement instanceof HTMLElement ? document.activeElement.dataset.key : undefined;
-  root.replaceChildren(view(app, actions));
+  root.dataset.screen = app.screen.kind;
+  root.replaceChildren(...view(app, actions));
   if (focused) root.querySelector<HTMLElement>(`[data-key="${focused}"]`)?.focus();
 }
 
-function update(next: App): void {
+function update(next: App.App): void {
   if (next === app) return;
+  const screenChanged = next.screen.kind !== app.screen.kind;
   app = next;
   render();
-}
-
-function guessing(): boolean {
-  return app.game.phase === 'guessing';
+  if (screenChanged) window.scrollTo(0, 0);
 }
 
 const actions: Actions = {
-  pick(color) {
-    if (guessing() && app.game.rules.colors.includes(color)) update({ ...app, draft: place(app.draft, color) });
+  selectMode: (mode) => update(App.selectMode(app, mode)),
+  selectRules: (rules) => update(App.selectRules(app, rules)),
+  start: () => update(App.start(app, randomSeed(Math.random))),
+  menu: () => {
+    if (!App.hasProgress(app) || window.confirm('Leave this game? Your progress will be lost.')) {
+      update(App.toMenu(app));
+    }
   },
-  clearSlot(index) {
-    if (guessing()) update({ ...app, draft: clearAt(app.draft, index) });
-  },
-  backspace() {
-    if (guessing()) update({ ...app, draft: removeLast(app.draft) });
-  },
-  submit() {
-    if (!guessing() || !isComplete(app.draft)) return;
-    const game = reduce(app.game, { type: 'guess', code: app.draft });
-    update({ game, draft: emptyDraft(game.rules) });
-  },
-  restart() {
-    update(start(app.game.rules));
-  },
+  pick: (color) => update(App.pick(app, color)),
+  clearSlot: (index) => update(App.clearSlot(app, index)),
+  backspace: () => update(App.backspace(app)),
+  submit: () => update(App.submit(app)),
+  beginGuessing: () => update(App.beginGuessing(app)),
 };
 
 document.addEventListener('keydown', (event) => {
@@ -53,9 +44,11 @@ document.addEventListener('keydown', (event) => {
   // Enter/Space on a focused button already clicks it.
   if (event.target instanceof HTMLButtonElement && (event.key === 'Enter' || event.key === ' ')) return;
 
+  const { screen } = app;
   if (event.key === 'Enter') {
-    if (guessing()) actions.submit();
-    else actions.restart();
+    if (screen.kind === 'handoff') actions.beginGuessing();
+    else if (screen.kind === 'menu' || (screen.kind === 'play' && isOver(screen.game))) actions.start();
+    else actions.submit();
   } else if (event.key === 'Backspace') {
     event.preventDefault();
     actions.backspace();

@@ -25,8 +25,6 @@ export const COLOR_EMOJI: Record<Color, string> = {
 
 const PEG_EMOJI: Record<Peg, string> = { exact: '🔴', partial: '⚪', none: '__' };
 
-const DIFFICULTY_EMOJI: Record<string, string> = { easy: '👶🏻', medium: '🤖', hard: '👽', expert: '💀' };
-
 const WIDTH = 80;
 
 export function heading(title: string): string {
@@ -65,7 +63,7 @@ export function difficultyMenu(): string {
     '',
     ...DIFFICULTIES.map(
       (rules, i) =>
-        `    (${i + 1}) ${DIFFICULTY_EMOJI[rules.id] ?? '🎯'} ${rules.name.padEnd(width)}   ${describeRules(rules)}`,
+        `    (${i + 1}) ${rules.icon} ${rules.name.padEnd(width)}   ${describeRules(rules)}`,
     ),
     '',
   ].join('\n');

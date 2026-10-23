@@ -25,6 +25,7 @@ export function colorForKey(key: string): Color | undefined {
 export interface Rules {
   readonly id: string;
   readonly name: string;
+  readonly icon: string;
   /** Every value a player may put in a slot, in display order. */
   readonly colors: readonly Color[];
   readonly codeLength: number;
@@ -41,6 +42,7 @@ export const EASY: Rules = {
   ...CLASSIC,
   id: 'easy',
   name: 'Easy',
+  icon: '👶🏻',
   colors: COLORS,
   secretDuplicates: false,
   shuffleFeedback: false,
@@ -50,6 +52,7 @@ export const MEDIUM: Rules = {
   ...CLASSIC,
   id: 'medium',
   name: 'Medium',
+  icon: '🤖',
   colors: [...COLORS, BLANK],
   secretDuplicates: false,
   shuffleFeedback: false,
@@ -59,6 +62,7 @@ export const HARD: Rules = {
   ...CLASSIC,
   id: 'hard',
   name: 'Hard',
+  icon: '👽',
   colors: [...COLORS, BLANK],
   secretDuplicates: true,
   shuffleFeedback: false,
@@ -68,6 +72,7 @@ export const EXPERT: Rules = {
   ...CLASSIC,
   id: 'expert',
   name: 'Expert',
+  icon: '💀',
   colors: [...COLORS, BLANK],
   secretDuplicates: true,
   shuffleFeedback: true,

@@ -1,6 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { EASY } from '../engine/index.ts';
-import { clearAt, emptyDraft, isComplete, place, removeLast } from './draft.ts';
+import { EASY, HARD, MEDIUM } from '../engine/index.ts';
+import { canPlace, clearAt, emptyDraft, isComplete, place, removeLast } from './draft.ts';
+
+describe('canPlace', () => {
+  it('rejects colors not on the palette', () => {
+    expect(canPlace(emptyDraft(EASY), 'blank', EASY, 'guess')).toBe(false);
+    expect(canPlace(emptyDraft(MEDIUM), 'blank', MEDIUM, 'guess')).toBe(true);
+  });
+
+  it('rejects any color when the draft is full', () => {
+    expect(canPlace(['yellow', 'blue', 'green', 'black'], 'orange', EASY, 'guess')).toBe(false);
+  });
+
+  it('blocks a repeated color only in a secret that forbids duplicates', () => {
+    const draft = ['yellow', null, null, null] as const;
+    expect(canPlace(draft, 'yellow', EASY, 'secret')).toBe(false);
+    expect(canPlace(draft, 'yellow', EASY, 'guess')).toBe(true);
+    expect(canPlace(draft, 'yellow', HARD, 'secret')).toBe(true);
+  });
+});
 
 describe('draft', () => {
   it('starts with one empty slot per code position', () => {

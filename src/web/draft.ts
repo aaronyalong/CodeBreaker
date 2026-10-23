@@ -1,10 +1,22 @@
-import type { Color, Rules } from '../engine/index.ts';
+import type { CodePurpose, Color, Rules } from '../engine/index.ts';
 
 /** The row being built before it is submitted. null = empty slot. */
 export type Draft = readonly (Color | null)[];
 
 export function emptyDraft(rules: Rules): Draft {
   return Array<null>(rules.codeLength).fill(null);
+}
+
+/**
+ * Whether `color` may go in the next slot: it must be on this difficulty's palette,
+ * there must be room, and a secret without duplicates can't use it twice.
+ */
+export function canPlace(draft: Draft, color: Color, rules: Rules, purpose: CodePurpose): boolean {
+  return (
+    rules.colors.includes(color) &&
+    draft.includes(null) &&
+    (purpose === 'guess' || rules.secretDuplicates || !draft.includes(color))
+  );
 }
 
 /** Fills the first empty slot. A full draft is returned unchanged. */
