@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { EXPERT, MEDIUM } from '../engine/index.ts';
-import { COLOR_KEYS, parseDifficulty, parseMode, parseYesNo, splitCode } from './input.ts';
+import { parseDifficulty, parseMode, parseYesNo, splitCode } from './input.ts';
 
 describe('splitCode', () => {
   it('splits on spaces and commas', () => {
@@ -13,10 +13,6 @@ describe('splitCode', () => {
 
   it('leaves unknown tokens for parseCode to reject', () => {
     expect(splitCode('red x')).toEqual(['red', 'x']);
-  });
-
-  it('gives every color a unique key', () => {
-    expect(new Set(Object.values(COLOR_KEYS)).size).toBe(Object.keys(COLOR_KEYS).length);
   });
 });
 

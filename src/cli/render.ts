@@ -1,4 +1,5 @@
 import {
+  COLOR_KEYS,
   DIFFICULTIES,
   allowsBlank,
   type Code,
@@ -11,7 +12,6 @@ import {
   type Rules,
   type Turn,
 } from '../engine/index.ts';
-import { COLOR_KEYS } from './input.ts';
 
 export const COLOR_EMOJI: Record<Color, string> = {
   yellow: '🟡',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { allowsBlank, DIFFICULTIES, EXPERT, findDifficulty } from './rules.ts';
+import { allowsBlank, COLOR_KEYS, colorForKey, DIFFICULTIES, EXPERT, findDifficulty } from './rules.ts';
 
 describe('difficulties', () => {
   it('match the v1 difficulty table', () => {
@@ -28,5 +28,17 @@ describe('difficulties', () => {
   it('are found by id regardless of case', () => {
     expect(findDifficulty(' Expert ')).toBe(EXPERT);
     expect(findDifficulty('impossible')).toBeUndefined();
+  });
+});
+
+describe('color keys', () => {
+  it('are unique', () => {
+    expect(new Set(Object.values(COLOR_KEYS)).size).toBe(Object.keys(COLOR_KEYS).length);
+  });
+
+  it('map back to their color in any case', () => {
+    expect(colorForKey('K')).toBe('black');
+    expect(colorForKey('-')).toBe('blank');
+    expect(colorForKey('x')).toBeUndefined();
   });
 });

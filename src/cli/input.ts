@@ -1,24 +1,11 @@
-import { DIFFICULTIES, findDifficulty, type Color, type Mode, type Rules } from '../engine/index.ts';
-
-/** One-key shortcuts. Black is k because b is blue. */
-export const COLOR_KEYS: Record<Color, string> = {
-  yellow: 'y',
-  orange: 'o',
-  green: 'g',
-  blue: 'b',
-  purple: 'p',
-  black: 'k',
-  blank: '-',
-};
-
-const COLOR_BY_KEY = new Map(Object.entries(COLOR_KEYS).map(([color, key]) => [key, color]));
+import { DIFFICULTIES, colorForKey, findDifficulty, type Mode, type Rules } from '../engine/index.ts';
 
 /** Splits a line into slot values, expanding shortcut keys. Validation is left to parseCode. */
 export function splitCode(line: string): string[] {
   return line
     .split(/[\s,]+/)
     .filter(Boolean)
-    .map((token) => COLOR_BY_KEY.get(token.toLowerCase()) ?? token);
+    .map((token) => colorForKey(token) ?? token);
 }
 
 export function parseMode(line: string): Mode | undefined {

@@ -5,6 +5,23 @@ export const BLANK = 'blank';
 export type Color = (typeof COLORS)[number] | typeof BLANK;
 export type Code = readonly Color[];
 
+/** One-key shortcuts shared by the CLI and web keyboard input. Black is k because b is blue. */
+export const COLOR_KEYS: Record<Color, string> = {
+  yellow: 'y',
+  orange: 'o',
+  green: 'g',
+  blue: 'b',
+  purple: 'p',
+  black: 'k',
+  blank: '-',
+};
+
+const COLOR_BY_KEY = new Map(Object.entries(COLOR_KEYS).map(([color, key]) => [key, color as Color]));
+
+export function colorForKey(key: string): Color | undefined {
+  return COLOR_BY_KEY.get(key.toLowerCase());
+}
+
 export interface Rules {
   readonly id: string;
   readonly name: string;
