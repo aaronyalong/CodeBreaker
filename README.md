@@ -74,7 +74,3 @@ These bugs exist in this version and are being fixed in the rewrite:
 - Guesses typed with capital letters (e.g. `Yellow`) are rejected.
 - In Player vs Player, the win message still says "the computer's secret code".
 - The loss screen prints the solution as a raw Python list.
-
-## Credits
-
-Made by Aaron Yalong.
