@@ -1,0 +1,67 @@
+export const COLORS = ['yellow', 'orange', 'green', 'blue', 'purple', 'black'] as const;
+export const BLANK = 'blank';
+
+/** A slot value. `blank` is scored like any other color. */
+export type Color = (typeof COLORS)[number] | typeof BLANK;
+export type Code = readonly Color[];
+
+export interface Rules {
+  readonly id: string;
+  readonly name: string;
+  /** Every value a player may put in a slot, in display order. */
+  readonly colors: readonly Color[];
+  readonly codeLength: number;
+  readonly maxGuesses: number;
+  /** Whether the secret code may repeat a color. Guesses always may. */
+  readonly secretDuplicates: boolean;
+  /** Whether feedback pegs are shuffled instead of lining up with their slots. */
+  readonly shuffleFeedback: boolean;
+}
+
+const CLASSIC = { codeLength: 4, maxGuesses: 6 } as const;
+
+export const EASY: Rules = {
+  ...CLASSIC,
+  id: 'easy',
+  name: 'Easy',
+  colors: COLORS,
+  secretDuplicates: false,
+  shuffleFeedback: false,
+};
+
+export const MEDIUM: Rules = {
+  ...CLASSIC,
+  id: 'medium',
+  name: 'Medium',
+  colors: [...COLORS, BLANK],
+  secretDuplicates: false,
+  shuffleFeedback: false,
+};
+
+export const HARD: Rules = {
+  ...CLASSIC,
+  id: 'hard',
+  name: 'Hard',
+  colors: [...COLORS, BLANK],
+  secretDuplicates: true,
+  shuffleFeedback: false,
+};
+
+export const EXPERT: Rules = {
+  ...CLASSIC,
+  id: 'expert',
+  name: 'Expert',
+  colors: [...COLORS, BLANK],
+  secretDuplicates: true,
+  shuffleFeedback: true,
+};
+
+export const DIFFICULTIES: readonly Rules[] = [EASY, MEDIUM, HARD, EXPERT];
+
+export function findDifficulty(id: string): Rules | undefined {
+  return DIFFICULTIES.find((rules) => rules.id === id.trim().toLowerCase());
+}
+
+export function allowsBlank(rules: Rules): boolean {
+  return rules.colors.includes(BLANK);
+}
