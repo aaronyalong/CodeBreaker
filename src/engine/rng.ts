@@ -12,6 +12,16 @@ export function mulberry32(seed: number): Rng {
   };
 }
 
+/** A 32-bit seed for newGame(). Pass Math.random in the UI. */
+export function randomSeed(rng: Rng): number {
+  return Math.floor(rng() * 4294967296) | 0;
+}
+
+/** Derives an independent stream from a seed, e.g. one per turn. */
+export function deriveRng(seed: number, stream: number): Rng {
+  return mulberry32(seed ^ Math.imul(stream + 1, 0x9e3779b9));
+}
+
 export function randomInt(rng: Rng, maxExclusive: number): number {
   return Math.floor(rng() * maxExclusive);
 }

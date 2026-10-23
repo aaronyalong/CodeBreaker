@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mulberry32, pick, randomInt, shuffle } from './rng.ts';
+import { deriveRng, mulberry32, pick, randomInt, randomSeed, shuffle } from './rng.ts';
 
 describe('mulberry32', () => {
   it('repeats the same sequence for the same seed', () => {
@@ -19,6 +19,28 @@ describe('mulberry32', () => {
       expect(x).toBeGreaterThanOrEqual(0);
       expect(x).toBeLessThan(1);
     }
+  });
+});
+
+describe('randomSeed', () => {
+  it('returns a 32-bit integer', () => {
+    const rng = mulberry32(4);
+    for (let i = 0; i < 1000; i++) {
+      const seed = randomSeed(rng);
+      expect(Number.isInteger(seed)).toBe(true);
+      expect(seed | 0).toBe(seed);
+    }
+  });
+});
+
+describe('deriveRng', () => {
+  it('is deterministic per seed and stream', () => {
+    expect(deriveRng(10, 3)()).toBe(deriveRng(10, 3)());
+  });
+
+  it('gives each stream, and the base seed, a different sequence', () => {
+    const firsts = [mulberry32(10)(), ...Array.from({ length: 6 }, (_, turn) => deriveRng(10, turn)())];
+    expect(new Set(firsts).size).toBe(firsts.length);
   });
 });
 
