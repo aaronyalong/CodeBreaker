@@ -1,11 +1,14 @@
 # 🎯 CodeBreaker
 
+### [Play it in your browser](https://aaronyalong.github.io/CodeBreaker/)
+
 A terminal version of the classic code-breaking game **Mastermind**, written in Python.
 
 Crack a secret **4-color code in 6 tries**. After each guess you get feedback pegs that
 tell you how close you are.
 
-> This is the original Python version (tagged `v1.0`).
+> This README describes the original Python version (tagged `v1.0`). The game is being
+> rewritten in TypeScript, and the link above plays the new version.
 
 ## Game modes
 
