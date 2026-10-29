@@ -7,7 +7,7 @@ A terminal version of the classic code-breaking game **Mastermind**, written in 
 Crack a secret **4-color code in 6 tries**. After each guess you get feedback pegs that
 tell you how close you are.
 
-> This README describes the original Python version (tagged `v1.0`). The game is being
+> This README describes the original Python version (tagged `v1.0`). The game has been
 > rewritten in TypeScript, and the link above plays the new version.
 
 ## Game modes
@@ -69,11 +69,3 @@ source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install tabulate
 python "Code Breaker.py"
 ```
-
-## Known issues
-
-These bugs exist in this version and are being fixed in the rewrite:
-
-- Guesses typed with capital letters (e.g. `Yellow`) are rejected.
-- In Player vs Player, the win message still says "the computer's secret code".
-- The loss screen prints the solution as a raw Python list.
